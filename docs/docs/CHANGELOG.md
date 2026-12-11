@@ -4,6 +4,14 @@ description: A detailed changelog.
 sidebar_position: 5
 ---
 
+## v2.2.0 - 2026-12-11
+
+#### Security:
+
+- Upgraded `commander` from 13 to 14. Commander 13 is end of life and no longer gets
+  security updates; 14 is supported until May 2027. CLI behavior and output are
+  unchanged. The Node.js requirement is unchanged (>= 20.9).
+
 ## v2.1.0 - 2026-12-11
 
 #### Changed:
