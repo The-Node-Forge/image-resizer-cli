@@ -9,6 +9,7 @@ import {
   compressImage,
   MAX_DIMENSION,
 } from '../src/resizer';
+import { smallSample } from './fixtures';
 
 describe('Input validation', () => {
   const testInput = path.join(__dirname, 'sample.jpg');
@@ -89,8 +90,12 @@ describe('Input validation', () => {
 });
 
 describe('compressImage output format', () => {
-  const input = path.join(__dirname, 'sample.jpg');
+  let input: string;
   let tmp: string;
+
+  beforeAll(async () => {
+    input = await smallSample();
+  });
 
   beforeEach(() => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'img-resizer-compress-'));
