@@ -22,7 +22,8 @@
     "docs:build": "npm run docs:generate && cd docs && npm run build",
     "docs:start": "npm run docs:generate && cd docs && npm start",
     "docs:clean": "rm -rf docs/build && npm run docs:generate && npm run docs:build",
-    "docs:deploy": "cd docs && npm run deploy"
+    "docs:deploy": "cd docs && npm run deploy",
+    "test:package": "npm run build && node scripts/verify-tarball.mjs"
   },
   "repository": {
     "type": "git",
