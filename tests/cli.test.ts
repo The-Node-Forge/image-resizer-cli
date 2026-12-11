@@ -63,6 +63,14 @@ describe('CLI', () => {
     },
   );
 
+  test('resize exits non-zero when no width or height is given', () => {
+    const out = path.join(tmp, 'out.jpg');
+    const res = run('resize', sample, out);
+    expect(res.status).toBe(1);
+    expect(res.stderr).toMatch(/width or height is required/);
+    expect(fs.existsSync(out)).toBe(false);
+  });
+
   test('resize exits non-zero for an out-of-range width', () => {
     const res = run(
       'resize',
