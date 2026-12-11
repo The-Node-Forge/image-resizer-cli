@@ -173,7 +173,7 @@ describe('Non-Error rejections', () => {
       throw 'fs-boom';
     });
     await expect(
-      fns.batchResize(os.tmpdir(), path.join(os.tmpdir(), 'x')),
+      fns.batchResize(os.tmpdir(), path.join(os.tmpdir(), 'x'), 50),
     ).rejects.toThrow('An unknown error occurred while batch resizing images.');
     jest.restoreAllMocks();
   });
