@@ -94,4 +94,9 @@ export default [
       '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
+  {
+    // Resolved against the built dist/ and checked by tsc in `npm run test:package`
+    files: ['tests/package/**'],
+    rules: { 'import/no-unresolved': 'off', 'import/order': 'off' },
+  },
 ];
