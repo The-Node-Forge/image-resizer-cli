@@ -21,6 +21,7 @@ needing quick and efficient image manipulation directly from the command line.**
 
 - [Installation Guide](./INSTALLATION.md)
 - [Usage Instructions](./USAGE.md)
+
 <!-- - [Configuration](..guides/CONFIGURATION.md) -->
 
 ### 🔧 Developer Guide
