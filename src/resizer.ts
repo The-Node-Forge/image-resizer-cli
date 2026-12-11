@@ -14,6 +14,12 @@ function assertDimension(value: number | undefined, name: string): void {
   }
 }
 
+function assertSomeDimension(width?: number, height?: number): void {
+  if (width === undefined && height === undefined) {
+    throw new Error('At least one of width or height is required.');
+  }
+}
+
 /**
  * Resize an image, preserving the whole image (`contain`) on a transparent background.
  *
@@ -21,7 +27,8 @@ function assertDimension(value: number | undefined, name: string): void {
  * @param outputPath - Path to write the resized image to.
  * @param width - Target width in pixels (1-16383).
  * @param height - Target height in pixels (1-16383).
- * @throws If a dimension is not a positive integer within range, or processing fails.
+ * @throws If both dimensions are omitted, one is not a positive integer within range,
+ * or processing fails.
  */
 export async function resizeImage(
   inputPath: string,
@@ -29,6 +36,7 @@ export async function resizeImage(
   width?: number,
   height?: number,
 ): Promise<void> {
+  assertSomeDimension(width, height);
   assertDimension(width, 'width');
   assertDimension(height, 'height');
 
@@ -77,7 +85,6 @@ export async function convertImage(
       .toFile(outputPath);
   } catch (error: unknown) {
     if (error instanceof Error) {
-      console.error('❌ Failed to convert image: ' + error.message);
       throw error;
     } else {
       throw new Error('An unknown error occurred while converting the image.');
@@ -94,7 +101,8 @@ export async function convertImage(
  * @param outputDir - Directory to write resized images to (created if missing).
  * @param width - Target width in pixels (1-16383).
  * @param height - Target height in pixels (1-16383).
- * @throws If the directories are the same, a dimension is invalid, or any image fails.
+ * @throws If both dimensions are omitted, the directories are the same, a dimension
+ * is invalid, or any image fails.
  */
 export async function batchResize(
   inputDir: string,
@@ -102,6 +110,7 @@ export async function batchResize(
   width?: number,
   height?: number,
 ): Promise<void> {
+  assertSomeDimension(width, height);
   assertDimension(width, 'width');
   assertDimension(height, 'height');
 

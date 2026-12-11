@@ -63,6 +63,14 @@ describe('CLI', () => {
     },
   );
 
+  test('resize exits non-zero when no width or height is given', () => {
+    const out = path.join(tmp, 'out.jpg');
+    const res = run('resize', sample, out);
+    expect(res.status).toBe(1);
+    expect(res.stderr).toMatch(/width or height is required/);
+    expect(fs.existsSync(out)).toBe(false);
+  });
+
   test('resize exits non-zero for an out-of-range width', () => {
     const res = run(
       'resize',
@@ -90,6 +98,16 @@ describe('CLI', () => {
   test('convert exits non-zero for an unsupported format', () => {
     const res = run('convert', sample, path.join(tmp, 'o.gif'));
     expect(res.status).toBe(1);
+  });
+
+  test('convert reports a failure exactly once', () => {
+    const res = run(
+      'convert',
+      path.join(tmp, 'missing.jpg'),
+      path.join(tmp, 'o.png'),
+    );
+    expect(res.status).toBe(1);
+    expect(res.stderr.trim().split('\n')).toHaveLength(1);
   });
 
   test('batch-resize exits non-zero when output equals input', () => {
