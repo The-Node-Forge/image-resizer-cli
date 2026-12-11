@@ -4,6 +4,22 @@ description: A detailed changelog.
 sidebar_position: 5
 ---
 
+## v2.1.0 - 2026-12-11
+
+#### Changed:
+
+- `resizeImage` / `batchResize` and `img-resizer resize` / `batch-resize` now require
+  a width or height. Previously, with neither, the image was re-encoded unchanged and
+  reported as success, so a mistyped flag silently did nothing. They now throw
+  `At least one of width or height is required.` (the CLI exits 1) without writing
+  any file.
+
+#### Fixed:
+
+- `convertImage` no longer writes to `console.error` before rethrowing, so CLI
+  `convert` failures are reported once instead of twice. The original error is still
+  rethrown unchanged.
+
 ## v2.0.0 - 2026-10-30
 
 #### Security:
