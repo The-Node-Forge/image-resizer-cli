@@ -11,6 +11,7 @@ import {
   compressImage,
   getImageInfo,
 } from '../src/resizer';
+import { smallSample } from './fixtures';
 
 describe('Error handling (real sharp)', () => {
   let tmp: string;
@@ -38,12 +39,12 @@ describe('Error handling (real sharp)', () => {
     ).rejects.toThrow(/^Failed to process image:/);
   });
 
-  test('convertImage rethrows sharp errors for a missing input', async () => {
+  test('convertImage rethrows sharp errors for a missing input without logging', async () => {
     const spy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    await expect(convertImage(missing(), path.join(tmp, 'o.png'))).rejects.toThrow();
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining('Failed to convert image'),
+    await expect(convertImage(missing(), path.join(tmp, 'o.png'))).rejects.toThrow(
+      /missing|exist/i,
     );
+    expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
   });
 
@@ -105,9 +106,9 @@ describe('Error handling (real sharp)', () => {
 
   test('compressImage writes real AVIF data for an .avif output', async () => {
     const out = path.join(tmp, 'o.avif');
-    await compressImage(path.join(__dirname, 'sample.jpg'), out, 50);
+    await compressImage(await smallSample(), out, 50);
     expect((await sharp(out).metadata()).format).toBe('heif');
-  }, 30000);
+  });
 
   test('getImageInfo wraps errors for a missing input', async () => {
     await expect(getImageInfo(missing())).rejects.toThrow(
@@ -172,7 +173,7 @@ describe('Non-Error rejections', () => {
       throw 'fs-boom';
     });
     await expect(
-      fns.batchResize(os.tmpdir(), path.join(os.tmpdir(), 'x')),
+      fns.batchResize(os.tmpdir(), path.join(os.tmpdir(), 'x'), 50),
     ).rejects.toThrow('An unknown error occurred while batch resizing images.');
     jest.restoreAllMocks();
   });

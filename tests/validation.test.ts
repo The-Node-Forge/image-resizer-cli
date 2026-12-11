@@ -9,6 +9,7 @@ import {
   compressImage,
   MAX_DIMENSION,
 } from '../src/resizer';
+import { smallSample } from './fixtures';
 
 describe('Input validation', () => {
   const testInput = path.join(__dirname, 'sample.jpg');
@@ -20,6 +21,27 @@ describe('Input validation', () => {
 
   afterEach(() => {
     fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  test('resizeImage rejects when neither width nor height is given', async () => {
+    const out = path.join(tmp, 'out.jpg');
+    await expect(resizeImage(testInput, out)).rejects.toThrow(
+      /width or height is required/,
+    );
+    expect(fs.existsSync(out)).toBe(false);
+  });
+
+  test('batchResize rejects when neither width nor height is given', async () => {
+    await expect(batchResize(tmp, path.join(tmp, 'out'))).rejects.toThrow(
+      /width or height is required/,
+    );
+    expect(fs.existsSync(path.join(tmp, 'out'))).toBe(false);
+  });
+
+  test('resizeImage accepts width alone, preserving aspect ratio', async () => {
+    const out = path.join(tmp, 'out.jpg');
+    await resizeImage(testInput, out, 100);
+    expect((await sharp(out).metadata()).width).toBe(100);
   });
 
   test.each([
@@ -89,8 +111,12 @@ describe('Input validation', () => {
 });
 
 describe('compressImage output format', () => {
-  const input = path.join(__dirname, 'sample.jpg');
+  let input: string;
   let tmp: string;
+
+  beforeAll(async () => {
+    input = await smallSample();
+  });
 
   beforeEach(() => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'img-resizer-compress-'));
