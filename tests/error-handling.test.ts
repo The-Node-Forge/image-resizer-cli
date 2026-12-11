@@ -11,6 +11,7 @@ import {
   compressImage,
   getImageInfo,
 } from '../src/resizer';
+import { smallSample } from './fixtures';
 
 describe('Error handling (real sharp)', () => {
   let tmp: string;
@@ -105,9 +106,9 @@ describe('Error handling (real sharp)', () => {
 
   test('compressImage writes real AVIF data for an .avif output', async () => {
     const out = path.join(tmp, 'o.avif');
-    await compressImage(path.join(__dirname, 'sample.jpg'), out, 50);
+    await compressImage(await smallSample(), out, 50);
     expect((await sharp(out).metadata()).format).toBe('heif');
-  }, 30000);
+  });
 
   test('getImageInfo wraps errors for a missing input', async () => {
     await expect(getImageInfo(missing())).rejects.toThrow(
