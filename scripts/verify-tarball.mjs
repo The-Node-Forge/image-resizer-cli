@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 // Installs the packed tarball into an empty project, so only what consumers get from
 // npm is available: devDependencies (e.g. @types/*) in this repo can't mask gaps.
 // Checks: strict TypeScript for tests/package/isolated.ts under three module
