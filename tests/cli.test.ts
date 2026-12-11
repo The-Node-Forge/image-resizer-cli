@@ -100,6 +100,16 @@ describe('CLI', () => {
     expect(res.status).toBe(1);
   });
 
+  test('convert reports a failure exactly once', () => {
+    const res = run(
+      'convert',
+      path.join(tmp, 'missing.jpg'),
+      path.join(tmp, 'o.png'),
+    );
+    expect(res.status).toBe(1);
+    expect(res.stderr.trim().split('\n')).toHaveLength(1);
+  });
+
   test('batch-resize exits non-zero when output equals input', () => {
     const res = run('batch-resize', tmp, tmp, '-w', '10');
     expect(res.status).toBe(1);

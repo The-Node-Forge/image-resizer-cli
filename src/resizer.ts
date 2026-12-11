@@ -85,7 +85,6 @@ export async function convertImage(
       .toFile(outputPath);
   } catch (error: unknown) {
     if (error instanceof Error) {
-      console.error('❌ Failed to convert image: ' + error.message);
       throw error;
     } else {
       throw new Error('An unknown error occurred while converting the image.');

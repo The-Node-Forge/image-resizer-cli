@@ -39,12 +39,12 @@ describe('Error handling (real sharp)', () => {
     ).rejects.toThrow(/^Failed to process image:/);
   });
 
-  test('convertImage rethrows sharp errors for a missing input', async () => {
+  test('convertImage rethrows sharp errors for a missing input without logging', async () => {
     const spy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    await expect(convertImage(missing(), path.join(tmp, 'o.png'))).rejects.toThrow();
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining('Failed to convert image'),
+    await expect(convertImage(missing(), path.join(tmp, 'o.png'))).rejects.toThrow(
+      /missing|exist/i,
     );
+    expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
   });
 
