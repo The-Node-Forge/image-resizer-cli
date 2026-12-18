@@ -4,6 +4,19 @@ description: A detailed changelog.
 sidebar_position: 5
 ---
 
+## v2.3.0 - 2026-12-18
+
+#### Node.js requirement:
+
+- Node.js 22.13 or newer is now required (was >= 20.9). Node 20 is end of life.
+
+#### Changed:
+
+- Removed the `chalk` dependency. CLI colors now come from Node's built-in
+  `util.styleText`. Output looks the same, and colors are only added when writing to
+  a terminal (respecting `NO_COLOR` and `FORCE_COLOR`).
+- CI now tests on Node 22 and 24.
+
 ## v2.2.0 - 2026-12-11
 
 #### Security:
