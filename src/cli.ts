@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import chalk from 'chalk';
+import { styleText } from 'util';
 import { Command, InvalidArgumentError } from 'commander';
 
 import {
@@ -24,7 +24,11 @@ function parseIntegerOption(value: string): number {
 
 function reportError(err: unknown): void {
   console.error(
-    chalk.red(`❌ Error: ${err instanceof Error ? err.message : 'Unknown error'}`),
+    styleText(
+      'red',
+      `❌ Error: ${err instanceof Error ? err.message : 'Unknown error'}`,
+      { stream: process.stderr },
+    ),
   );
   process.exitCode = 1;
 }
@@ -54,7 +58,7 @@ export function createProgram(): Command {
     .action(async (input: string, output: string, options: ResizeOptions) => {
       try {
         await resizeImage(input, output, options.width, options.height);
-        console.log(chalk.green(`✅ Image resized successfully!`));
+        console.log(styleText('green', `✅ Image resized successfully!`));
       } catch (err: unknown) {
         reportError(err);
       }
@@ -66,7 +70,9 @@ export function createProgram(): Command {
     .action(async (input: string, output: string) => {
       try {
         await convertImage(input, output);
-        console.log(chalk.green(`✅ Image converted successfully: ${output}`));
+        console.log(
+          styleText('green', `✅ Image converted successfully: ${output}`),
+        );
       } catch (err: unknown) {
         reportError(err);
       }
@@ -80,7 +86,7 @@ export function createProgram(): Command {
     .action(async (inputDir: string, outputDir: string, options: ResizeOptions) => {
       try {
         await batchResize(inputDir, outputDir, options.width, options.height);
-        console.log(chalk.green(`✅ All images resized successfully!`));
+        console.log(styleText('green', `✅ All images resized successfully!`));
       } catch (err: unknown) {
         reportError(err);
       }
@@ -93,7 +99,9 @@ export function createProgram(): Command {
     .action(async (input: string, output: string, options: CompressOptions) => {
       try {
         await compressImage(input, output, options.quality ?? 80);
-        console.log(chalk.green(`✅ Image compressed successfully: ${output}`));
+        console.log(
+          styleText('green', `✅ Image compressed successfully: ${output}`),
+        );
       } catch (err: unknown) {
         reportError(err);
       }
@@ -105,7 +113,7 @@ export function createProgram(): Command {
     .action(async (input: string) => {
       try {
         const metadata = await getImageInfo(input);
-        console.log(chalk.yellow(`📷 Image Info:`), metadata);
+        console.log(styleText('yellow', `📷 Image Info:`), metadata);
       } catch (err: unknown) {
         reportError(err);
       }
