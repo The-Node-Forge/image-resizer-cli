@@ -29,6 +29,13 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: ts-jest
         update-types: ['version-update:semver-major']
+      - dependency-name: 'jest-*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/jest'
+        update-types: ['version-update:semver-major']
+      # node types track the engines floor, not the latest node release
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
       - dependency-name: 'typedoc*'
         update-types: ['version-update:semver-major']
 
