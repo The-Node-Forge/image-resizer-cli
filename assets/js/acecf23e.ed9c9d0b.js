@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkdocs)?globalThis.webpackChunkdocs:globalThis.webpackChunkdocs=[]).push([[1903],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/image-resizer-cli/blog","blogTitle":"Blog","authorsListPath":"/image-resizer-cli/blog/authors"}')}}]);
